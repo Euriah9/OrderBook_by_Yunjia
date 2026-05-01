@@ -1,12 +1,17 @@
-CC     = gcc
-CFLAGS = -Wall -Wextra -g
+CC      = gcc
+CFLAGS  = -Wall -Wextra -Wpedantic -std=c11 -g
 
-orderbook: main.o order_book.o display.o
-	$(CC) $(CFLAGS) -o orderbook main.o order_book.o display.o
+SRC     = order_book.c trade_log.c display.c main.c
+OBJ     = $(SRC:.c=.o)
+TARGET  = orderbook
 
-main.o:       main.c order_book.h
-order_book.o: order_book.c order_book.h
-display.o:    display.c order_book.h
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+
+%.o: %.c order_book.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f *.o orderbook
+	rm -f $(OBJ) $(TARGET) trades.csv
